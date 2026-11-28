@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salmaffin Kalesi — Yerli Korku Seçkisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0a0a;
+    --bg-2: #161111;
+    --text: #d9cfc4;
+    --muted: #8a7b6f;
+    --accent: #9c1c1c;
+    --accent-soft: #c9473f;
+    --line: rgba(201, 71, 63, 0.25);
+    --display: "Cinzel Decorative", "Palatino Linotype", Georgia, serif;
+    --body: "EB Garamond", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 1.25rem;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Giriş (hero) ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    padding: 3rem 1.5rem 2.5rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(.55) contrast(1.05);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at center, transparent 30%, rgba(13,10,10,.85) 100%),
+      linear-gradient(to bottom, rgba(13,10,10,.2) 0%, rgba(13,10,10,.55) 55%, var(--bg) 100%);
+  }
+  .kicker {
+    font-size: 1rem;
+    letter-spacing: .3em;
+    color: var(--accent-soft);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 9vw, 6rem);
+    line-height: 1.05;
+    color: #efe6da;
+    text-shadow: 0 0 40px rgba(156, 28, 28, .55), 0 2px 0 #000;
+    margin-bottom: 1.4rem;
+  }
+  .hero .tagline {
+    max-width: 34rem;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 2.5rem;
+  }
+  .scroll {
+    color: var(--accent-soft);
+    text-decoration: none;
+    font-size: 1.6rem;
+    animation: nabiz 2.4s ease-in-out infinite;
+  }
+  @keyframes nabiz {
+    0%, 100% { opacity: .35; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(6px); }
+  }
+
+  /* ---------- Hikâye ---------- */
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+  }
+  .bolum {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    letter-spacing: .15em;
+    color: var(--accent-soft);
+    text-align: center;
+    margin-bottom: .6rem;
+  }
+  main h2 {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 700;
+    text-align: center;
+    color: #efe6da;
+    margin-bottom: 1.2rem;
+  }
+  .ayrac {
+    width: 7rem;
+    height: 1px;
+    margin: 0 auto 3rem;
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+  }
+  main p { margin-bottom: 1.3rem; text-wrap: pretty; }
+  main p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--display);
+    font-size: 4.2rem;
+    line-height: .85;
+    padding: .35rem .6rem 0 0;
+    color: var(--accent-soft);
+  }
+  .son {
+    text-align: center;
+    font-style: italic;
+    color: #efe6da;
+    margin-top: 2.2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+    color: var(--muted);
+    font-size: 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  footer a { color: var(--accent-soft); text-decoration: none; }
+  footer a:hover, footer a:focus-visible { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 4px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.15rem; }
+    main { padding-top: 3.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scroll { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- RESİM: "kale.jpg" yerine kendi görselinizin yolunu yazın -->
+  <img class="hero-img" src="kale.jpg" alt="Dolunayın altında dağın zirvesindeki Salmaffin Kalesi">
+  <p class="kicker">YERLİ KORKU SEÇKİSİ</p>
+  <h1>Salmaffin Kalesi</h1>
+  <p class="tagline">Bazı mektuplar yanlış kapıya ulaşmaz; yalnızca geç kalır.</p>
+  <a class="scroll" href="#hikaye" aria-label="Hikâyeye geç">▼</a>
+</header>
+
+<main id="hikaye">
+  <p class="bolum">I. Bölüm</p>
+  <h2>Salmaffin Kalesi</h2>
+  <div class="ayrac"></div>
+
+  <p>Kargalar, Osman’ın içinde bulunduğu arabanın üzerinden geçerek Salmaffin Kalesi’ne doğru uçuştu. Kanat sesleri uzaklaşırken atların nal sesleri ve tekerleklerin taşlı yolda çıkardığı gıcırtı duyulmaya devam etti. Yol bir virajı daha döndüğünde ağaçların arasından, dolunayın ışığında eski bir kale belirdi. Dağın zirvesine kurulmuş yapı, uzaktan bakıldığında terk edilmiş bir mezarlığı andırıyordu. Osman, bu görüntü karşısında farkında olmadan elindeki mektubu sıktı.</p>
+
+  <p>Yola çıkmadan önce bir Çingene kızına âşık olmuş, ancak aşkına karşılık bulamamıştı. Köy okulunda çocuklara edebiyatın inceliklerini anlatırken üzerinde uzun uzun durduğu sözcükler, kendi duygularını anlamlandırmaya yetmiyordu. Köyün hemen her köşesi ona kızı hatırlatıyordu. Bu nedenle eline geçen mektubu köyden ayrılmak için bir fırsat olarak görmüştü. Geri dönmeye niyeti yoktu.</p>
+
+  <p>Araba, dağın kıvrımlı yollarında yükseldikçe rüzgâr sertleşiyordu. Osman gözlerini kaleden ayırmadan geçmişinden ne ölçüde uzaklaşabileceğini düşündü. Köyü geride bırakmıştı fakat Çingene kızını hâlâ unutamamıştı.</p>
+
+  <p>Araba, kalenin merdivenleri önünde durdu. Arabacı, Osman’ın bavulunu yere bıraktıktan sonra atların dizginlerini topladı. Osman, yol boyunca pek konuşmayan ihtiyarın yüzüne baktığında gözlerinde bir huzursuzluk fark etti.</p>
+
+  <p>“Buradan sonrasını yürüyerek gideceksiniz,” dedi arabacı.</p>
+
+  <p>“Kapıya kadar götürmeyecek misiniz?”</p>
+
+  <p>İhtiyar, başını kaldırıp kalenin pencerelerine baktı.</p>
+
+  <p>“Benim yolum burada bitiyor.”</p>
+
+  <p>Osman daha fazla üstelemedi. Bavulunu alıp taş merdivenlere yöneldi. Arabanın uzaklaşan sesini bir süre dinledi.</p>
+
+  <p>Kalenin büyük kapısı aralıktı. İçeri girdiğinde rutubet kokusunu hissetti. Geniş avluda kimse görünmüyordu. Duvarlara tutturulmuş sönmüş meşaleler ve kemerli geçitlerin ardındaki karanlık koridorlar, kalenin terk edildiği izlenimini veriyordu. Mektupta, burada yaşayan bir çocuğun eğitimiyle ilgilenmesi istenmiş, karşılığında kendisine bir oda ve düzenli bir ücret vaat edilmişti. Ancak onu kimin karşılayacağı belirtilmemişti.</p>
+
+  <p>Tam seslenmek üzereyken üst kattaki pencerelerden birinde ışık belirdi. Çok geçmeden içeriden ayak sesleri duyuldu. Merdivenlerin başında, elinde şamdan taşıyan yaşlı bir kadın göründü. Siyah elbisesinin etekleri taş basamaklara sürünüyordu. Solgun yüzünde, mum ışığında ancak gözlerinin çevresindeki derin çizgiler seçilebiliyordu.</p>
+
+  <p>“Osman Bey,” dedi kadın. “Geleceğinizi biliyorduk.”</p>
+
+  <p>Osman, gelişinden haberdar olunmasını doğal karşıladı. Yine de kadının kendisiyle uzun zamandır tanışıyorlarmış gibi konuşması onu rahatsız etmişti.</p>
+
+  <p>“Çocuk nerede?”</p>
+
+  <p>“Yukarıda. Sizi bekliyor.”</p>
+
+  <p>Kadın dönüp merdivenleri çıkmaya başladı. Osman da bavulunu bırakarak peşinden ilerledi. Duvarlarda asılı tabloların çoğunun üzeri örtülmüştü. Açıkta kalan birkaç portredeki yüzler ise zamanla silikleşmişti.</p>
+
+  <p>Koridorun sonunda diğerlerinden daha küçük bir tablonun önünde duraksadı. Resimde, sırtı dönük bir kadın açık pencerenin karşısında oturuyordu. Omuzlarına dökülen siyah saçları ve başını hafifçe yana eğişi Osman’a köyde bıraktığı kızı hatırlattı. Tabloyu daha yakından incelemek istedi ancak yaşlı kadın koridorun sonuna varmıştı.</p>
+
+  <p>“Buraya gelin, öğretmen bey.”</p>
+
+  <p>Kadının açtığı kapıdan girdikleri oda, kalenin geri kalanından farklı olarak oldukça düzenliydi. Duvar boyunca uzanan kitaplıkların önünde büyük bir çalışma masası, pencerenin yanında ise küçük bir öğrenci sırası bulunuyordu.</p>
+
+  <p>Sırada oturan çocuk başını kaldırmadı. Osman, dokuz ya da on yaşlarında olduğunu düşündüğü oğlanın yüzünü görebilmek için biraz yaklaştı. Çocuğun parmakları önündeki açık defterin üzerinde hareketsiz duruyordu. Defterin yanında henüz kullanılmamış birkaç kalem vardı.</p>
+
+  <p>“İyi akşamlar,” dedi Osman.</p>
+
+  <p>Çocuk cevap vermedi. Yaşlı kadın şamdanı masaya bıraktı.</p>
+
+  <p>“Yemeğiniz ve odanız daha sonra hazırlanacak. Önce onunla konuşmanız istendi.”</p>
+
+  <p>“Kim tarafından?”</p>
+
+  <p>Kadın kısa bir süre duraksadı, ardından bakışlarını çocuğa çevirdi.</p>
+
+  <p>“Burada pek az şey sorulur, öğretmen bey.”</p>
+
+  <p>Başka bir açıklama yapmadan odadan çıktı. Osman, çocuğun karşısındaki sandalyeye oturdu. Deftere göz gezdirdiğinde aynı sözcüğün sayfa boyunca defalarca yazıldığını fark etti. Harfler düzgün, satır aralıkları ise neredeyse kusursuzdu.</p>
+
+  <p>“Okumayı biliyorsun anlaşılan,” dedi.</p>
+
+  <p>Çocuk başını salladı.</p>
+
+  <p>“Öyleyse neden bir öğretmene ihtiyacın var?”</p>
+
+  <p>“Bazı şeyleri okuyabiliyorum ama anlayamıyorum.”</p>
+
+  <p>Osman hafifçe gülümsedi. Yıllardır öğrencilerinden duyduğu en makul cevaplardan biriydi bu. Defteri kendisine doğru çektiği sırada sayfaların arasına sıkıştırılmış sararmış bir kâğıt yere düştü. Eğilip kâğıdı aldığında üzerinde bir tarih ve altında iki satır yazı gördü. Mürekkep büyük ölçüde dağılmış olmasına rağmen harflerin eğimi dikkatini çekti. Harfler birbirine gereğinden fazla yaklaşmış, sözcüklerin sonundaki çizgiler aşağıya doğru uzamıştı. Osman bu el yazısını tanıyordu.</p>
+
+  <p>Köyden ayrılmadan birkaç hafta önce Çingene kızına uzun bir mektup yazmış ancak vermeye cesaret edememişti. Sonunda mektubu okulun arkasındaki eski kestane ağacının kovuğuna bırakmış, mektubu kimin aldığını hiçbir zaman öğrenememişti.</p>
+
+  <p>Elindeki yazıyı okumaya çalışırken parmaklarının titrediğini fark etti. Mürekkebin dağılmasına rağmen kâğıttaki cümleyi güçlükle okuyabildi: “Beni aramaktan vazgeçtiğin gün, seni beklemeye başlayacağım.” Bu, kendi yazdığı mektubun son cümlesiydi.</p>
+
+  <p>“Bunu nereden buldun?”</p>
+
+  <p>Çocuk cevap vermedi. Osman başını kaldırdığında onun gözlerini kapıya diktiğini gördü. Tam o sırada koridordan hafif bir ayak sesi duyuldu. Bir kadın kapının önünde durmuş olmalıydı. Eteğinin taş zemine sürtünüşü işitiliyor ancak içeri giren olmuyordu.</p>
+
+  <p>Osman yerinden kalktı.</p>
+
+  <p>“Kim var orada?”</p>
+
+  <p>Ses birden kesildi. Kapıyı açtığında koridoru boş buldu. Şamdanın ışığı ancak birkaç adım ötesini aydınlatıyordu. Geri dönmek üzereyken az önce önünden geçtiği küçük tablonun yerinde olmadığını fark etti. Tablo, şimdi bulunduğu odanın karşı duvarında asılıydı. Üstelik resimdeki kadının yüzü artık görünüyordu.</p>
+
+  <p>Osman tabloya yaklaştı. Resimdeki kadın, köyde bıraktığı Çingene kızına benziyordu. Dudaklarının kenarındaki belli belirsiz gülümseme bile aynıydı. Ancak tablonun altındaki pirinç levhaya kazınmış tarih, Osman’ın doğumundan neredeyse yetmiş yıl öncesine aitti.</p>
+
+  <p>Arkasından bir sandalye gıcırtısı duyuldu. Döndüğünde öğrenci sırasının boş olduğunu gördü. Çocuğun defteri hâlâ açıktı ancak sayfanın üzerinde daha önce orada bulunmayan bir cümle yazılıydı: “Pencereye bakmadan önce kapıyı kapat.”</p>
+
+  <p>Tam o sırada avlunun dışından tekerlek sesleri yükseldi. Osman pencereye yönelip aşağı baktığında kaleye doğru ilerleyen bir araba gördü. Atlar, kendisini buraya getiren arabanın atlarına benziyordu. Dizginleri tutan ihtiyarın kambur sırtını da hemen tanıdı.</p>
+
+  <p>Araba merdivenlerin önünde durdu. İçinden bir adam indi. Palto yakası kalkıktı; sol elinde tuttuğu mektup rüzgârda kıvrılıyordu. İhtiyar arabacı adamın bavulunu yere bıraktıktan sonra atları çevirdi. Osman cama biraz daha yaklaştı. Aşağıdaki adamın yüzünü gördüğünde olduğu yerde donakaldı. Bu, kendisiydi.</p>
+
+  <p>Aşağıdaki adama seslenebilmek için pencereyi açmaya çalıştı fakat demir mandal yerinden oynamıyordu. Tam o sırada arkasından çocuğun sesini duydu.</p>
+
+  <p>“Öğretmenim.”</p>
+
+  <p>Osman arkasına dönemedi.</p>
+
+  <p>“Bu kez ona kapıyı açacak mısınız?”</p>
+
+  <p>Aşağıdaki adam merdivenleri çıkmaya başlamıştı. Osman bütün gücüyle pencerenin mandalını zorlarken odanın kapısı ağır ağır kapandı. Ardından koridordan tanıdık bir kadın sesi yükseldi.</p>
+
+  <p>“Osman, beni neden bıraktın?”</p>
+
+  <p class="son">Osman korkuya kapıldı. Köyden ayrıldığı gece Çingene kızını son kez gördüğünde ona tek kelime bile söylememişti. Üstelik kız, onun adını hiç öğrenmemişti…</p>
+</main>
+
+<footer>
+  <a href="#">Başa dön</a>
+</footer>
+
+</body>
+</html>
